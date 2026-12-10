@@ -1,126 +1,242 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>Atlas Interactivo: Las 7 Maravillas del Mundo</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f4f1ea;
-            color: #1f1f1f;
-            margin: 0;
-            padding: 0;
-        }
-        header {
-            background-color: #2c2a29;
-            color: #f4f1ea;
-            text-align: center;
-            padding: 25px 15px;
-            border-bottom: 5px solid #e0a800;
-        }
-        header h1 {
-            margin: 0;
-            font-size: 28px;
-            letter-spacing: 1px;
-        }
-        header p {
-            margin: 8px 0 0;
-            font-size: 14px;
-            color: #d6cfc2;
-        }
-        .contenedor {
-            max-width: 1200px;
-            margin: 25px auto;
-            padding: 0 15px;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            background-color: #ffffff;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            border-radius: 8px;
-            overflow: hidden;
-        }
-        th {
-            background-color: #2c2a29;
-            color: #f4f1ea;
-            padding: 15px 10px;
-            font-size: 13px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        td {
-            padding: 15px 10px;
-            text-align: center;
-            border-bottom: 1px solid #e0dcd3;
-            border-right: 1px solid #e0dcd3;
-            vertical-align: middle;
-        }
-        tr:nth-child(even) {
-            background-color: #faf6e8;
-        }
-        .nombre-maravilla {
-            display: block;
-            font-weight: bold;
-            font-size: 16px;
-            color: #1f1f1f;
-        }
-        .pais-texto {
-            display: block;
-            font-size: 13px;
-            color: #666666;
-            margin-top: 4px;
-        }
-        td img {
-            border-radius: 6px;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-            object-fit: cover;
-        }
-        iframe {
-            border-radius: 6px;
-            border: none;
-            display: block;
-            margin: 0 auto 8px auto;
-        }
-        .btn-enlace {
-            display: inline-block;
-            background-color: #2c2a29;
-            color: #f4f1ea;
-            text-decoration: none;
-            padding: 6px 12px;
-            border-radius: 4px;
-            font-size: 12px;
-            font-weight: bold;
-        }
-        .btn-enlace:hover {
-            background-color: #e0a800;
-            color: #1f1f1f;
-        }
-        footer {
-            text-align: center;
-            padding: 20px;
-            font-size: 13px;
-            color: #555555;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <title>Atlas Interactivo: Las 7 Maravillas del Mundo</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f1ea;
+      color: #1f1f1f;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #111111;
+      color: #ffffff;
+      text-align: center;
+      padding: 35px 20px;
+      border-bottom: 6px solid #ffcc00;
+    }
+    header h1 {
+      margin: 0 0 10px 0;
+      font-size: 2.2rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    header p {
+      margin: 0;
+      font-size: 1.05rem;
+      color: #e0e0e0;
+    }
+    main {
+      max-width: 1250px;
+      margin: 30px auto;
+      padding: 0 15px;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #ffffff;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th {
+      background-color: #1a252f;
+      color: #ffcc00;
+      padding: 15px 10px;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      border: 1px solid #2c3e50;
+    }
+    td {
+      padding: 14px 10px;
+      text-align: center;
+      vertical-align: middle;
+      border: 1px solid #dcd6c8;
+      font-size: 0.92rem;
+    }
+    tr:nth-child(even) {
+      background-color: #faf8f4;
+    }
+    tr:hover {
+      background-color: #fff9db;
+    }
+    .nombre-maravilla {
+      font-weight: bold;
+      font-size: 1.05rem;
+      color: #111111;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .pais-texto {
+      color: #555555;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    img {
+      border-radius: 6px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      object-fit: cover;
+    }
+    iframe {
+      border-radius: 6px;
+      border: none;
+      display: block;
+      margin: 0 auto 8px auto;
+    }
+    .btn-enlace {
+      display: inline-block;
+      background-color: #111111;
+      color: #ffcc00;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+    .btn-enlace:hover {
+      background-color: #ffcc00;
+      color: #111111;
+    }
+    footer {
+      background-color: #111111;
+      color: #cccccc;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      border-top: 4px solid #ffcc00;
+      font-size: 0.9rem;
+    }
+  </style>
 </head>
 <body>
 
-    <header>
-        <h1>ATLAS INTERACTIVO: LAS 7 MARAVILLAS DEL MUNDO</h1>
-        <p>Elaborado por: Karyme | 1° Semestre | Año 2026</p>
-    </header>
+  <header>
+    <h1>🌍 Atlas Visual: Las 7 Maravillas del Mundo</h1>
+    <p>Explora los monumentos arquitectónicos más extraordinarios de la humanidad, su cultura y fauna nativa.</p>
+  </header>
 
-    <div class="contenedor">
-        <table>
-            <thead>
-                <tr>
-                    <th>Maravilla y País</th>
-                    <th>Foto de la Maravilla</th>
-                    <th>País / Bandera</th>
-                    <th>Animal o GIF de la Región</th>
-                    <th>Dato Histórico Breve</th>
-                    <th>Video y Enlace</th>
-                </tr>
-            </thead>
-            <tbody>
+  <main>
+    <table>
+      <thead>
+        <tr>
+          <th>Maravilla y País</th>
+          <th>Foto de la Maravilla</th>
+          <th>País / Bandera</th>
+          <th>Animal o GIF de la Región</th>
+          <th>Dato Histórico Breve</th>
+          <th>Video y Enlace</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <span class="nombre-maravilla">Chichén Itzá</span>
+            <span class="pais-texto">Yucatán, México</span>
+          </td>
+          <td><img src="img/chichen.jpg" alt="Chichén Itzá" width="150"></td>
+          <td><img src="img/bandera-mexico.png" alt="Bandera de México" width="100"></td>
+          <td><img src="img/jaguar.gif" alt="Jaguar" width="120"></td>
+          <td>Ciudad maya fundada hacia el siglo VI d.C.; su pirámide de Kukulkán funciona como un calendario astronómico exacto.</td>
+          <td>
+            <iframe width="220" height="125" src="https://www.youtube.com/embed/zpkp_3F4G2U" allowfullscreen></iframe>
+            <a class="btn-enlace" href="https://maps.google.com/?q=Chichen+Itza" target="_blank">Ver en Google Maps</a>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <span class="nombre-maravilla">Machu Picchu</span>
+            <span class="pais-texto">Cusco, Perú</span>
+          </td>
+          <td><img src="img/machu.jpg" alt="Machu Picchu" width="150"></td>
+          <td><img src="img/bandera-peru.png" alt="Bandera de Perú" width="100"></td>
+          <td><img src="img/llama.gif" alt="Llama" width="120"></td>
+          <td>Santuario inca construido en el siglo XV a 2,430 metros de altitud sobre los Andes con muros de piedra ensamblados sin mortero.</td>
+          <td>
+            <iframe width="220" height="125" src="https://www.youtube.com/embed/cnMa-Sm9H4k" allowfullscreen></iframe>
+            <a class="btn-enlace" href="https://maps.google.com/?q=Machu+Picchu" target="_blank">Ver en Google Maps</a>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <span class="nombre-maravilla">Cristo Redentor</span>
+            <span class="pais-texto">Río de Janeiro, Brasil</span>
+          </td>
+          <td><img src="img/cristo.jpg" alt="Cristo Redentor" width="150"></td>
+          <td><img src="img/bandera-brasil.png" alt="Bandera de Brasil" width="100"></td>
+          <td><img src="img/tucan.gif" alt="Tucán" width="120"></td>
+          <td>Estatua Art Déco de 38 metros inaugurada en 1931 en la cima del cerro Corcovado, símbolo de paz y hospitalidad brasileña.</td>
+          <td>
+            <iframe width="220" height="125" src="https://www.youtube.com/embed/k_615AauSds" allowfullscreen></iframe>
+            <a class="btn-enlace" href="https://maps.google.com/?q=Cristo+Redentor+Rio+de+Janeiro" target="_blank">Ver en Google Maps</a>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <span class="nombre-maravilla">Coliseo Romano</span>
+            <span class="pais-texto">Roma, Italia</span>
+          </td>
+          <td><img src="img/coliseo.jpg" alt="Coliseo Romano" width="150"></td>
+          <td><img src="img/bandera-italia.png" alt="Bandera de Italia" width="100"></td>
+          <td><img src="img/lobo.gif" alt="Lobo" width="120"></td>
+          <td>Anfiteatro del Imperio Romano inaugurado en el año 80 d.C. con capacidad para más de 50,000 espectadores.</td>
+          <td>
+            <iframe width="220" height="125" src="https://www.youtube.com/embed/eJeF7rvl0sM" allowfullscreen></iframe>
+            <a class="btn-enlace" href="https://maps.google.com/?q=Colosseum+Rome" target="_blank">Ver en Google Maps</a>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <span class="nombre-maravilla">Petra</span>
+            <span class="pais-texto">Ma'an, Jordania</span>
+          </td>
+          <td><img src="img/petra.jpg" alt="Petra" width="150"></td>
+          <td><img src="img/bandera-jordania.png" alt="Bandera de Jordania" width="100"></td>
+          <td><img src="img/camello.gif" alt="Camello" width="120"></td>
+          <td>Capital del reino nabateo excavada directamente en acantilados de piedra arenisca rosada hace más de 2,000 años.</td>
+          <td>
+            <iframe width="220" height="125" src="https://www.youtube.com/embed/SZ5JjLdzQ1o" allowfullscreen></iframe>
+            <a class="btn-enlace" href="https://maps.google.com/?q=Petra+Jordan" target="_blank">Ver en Google Maps</a>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <span class="nombre-maravilla">Taj Mahal</span>
+            <span class="pais-texto">Agra, India</span>
+          </td>
+          <td><img src="img/taj.jpg" alt="Taj Mahal" width="150"></td>
+          <td><img src="img/bandera-india.png" alt="Bandera de India" width="100"></td>
+          <td><img src="img/tigre.gif" alt="Tigre" width="120"></td>
+          <td>Mausoleo de mármol blanco erigido entre 1632 y 1653 por el emperador Shah Jahan en honor a su esposa Mumtaz Mahal.</td>
+          <td>
+            <iframe width="220" height="125" src="https://www.youtube.com/embed/49HTIoCccDY" allowfullscreen></iframe>
+            <a class="btn-enlace" href="https://maps.google.com/?q=Taj+Mahal" target="_blank">Ver en Google Maps</a>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <span class="nombre-maravilla">Gran Muralla China</span>
+            <span class="pais-texto">Pekín, China</span>
+          </td>
+          <td><img src="img/muralla.jpg" alt="Gran Muralla China" width="150"></td>
+          <td><img src="img/bandera-china.png" alt="Bandera de China" width="100"></td>
+          <td><img src="img/panda.gif" alt="Panda" width="120"></td>
+          <td>Sistema de fortificaciones de más de 21,000 km construido desde el siglo III a.C. para proteger la frontera norte de China.</td>
+          <td>
+            <iframe width="220" height="125" src="https://www.youtube.com/embed/23oHqNEqRyo" allowfullscreen></iframe>
+            <a class="btn-enlace" href="https://maps.google.com/?q=Great+Wall+of+China" target="_blank">Ver en Google Maps</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+
+  <footer>
+    <p>Elaborado por: <strong>Karyme</strong> | Grupo: <strong>1 semestre</strong> | Año: <strong>2026</strong></p>
+  </footer>
+
+</body>
+</html>
